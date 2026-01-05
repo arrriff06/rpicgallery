@@ -1,0 +1,228 @@
+/* ---------- UPLOAD PAGE ---------- */
+.upload-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  padding: 2rem;
+}
+
+/* Upload Card */
+.upload-card {
+  background: rgba(65, 16, 67, 0.92);
+  backdrop-filter: blur(14px);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  animation: slideUp 0.8s ease;
+}
+
+.upload-card h2 {
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.upload-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.6rem;
+  font-size: 0.95rem;
+}
+
+/* Inputs */
+.upload-card input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+/* Upload Button */
+.upload-card button {
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  padding: 0.9rem;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.upload-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.45);
+}
+
+.upload-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* .login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(to right, #fceabb, #411043);
+  padding: 2rem;
+}
+
+.login-card {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-card p {
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background-color: #411043;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background-color: #411043;
+}
+
+.error {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+.signup-link {
+  margin-top: 1rem;
+  color: #555;
+}
+
+.signup-link a {
+  color: #411043;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(to right, #fceabb, #411043);
+  padding: 2rem;
+}
+
+.signup-card {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.signup-card h2 {
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.signup-card p {
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+.signup-card input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.signup-card button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background-color: #411043;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.signup-card button:hover {
+  background-color: #411043;
+}
+
+.error {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+.login-link {
+  margin-top: 1rem;
+  color: #555;
+}
+
+.login-link a {
+  color: #411043;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+} */
