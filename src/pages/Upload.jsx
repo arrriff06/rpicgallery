@@ -1,17 +1,15 @@
 // Upload.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { uploadPhoto } from "../services/api";
 
 export default function Upload() {
-  // 🔹 State
   const [title, setTitle] = useState("");
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // 🔹 Navigation
   const navigate = useNavigate();
 
-  // 🔹 Form submit handler
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -27,18 +25,10 @@ export default function Upload() {
     setLoading(true);
 
     try {
-      const res = await fetch(
-        "http://127.0.0.1/GALLERY-BACKEND/addPhoto.php",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
-
+      const res = await uploadPhoto(formData);
       const data = await res.json();
 
       if (data.status === "success") {
-        // ✅ Redirect after success
         setTimeout(() => {
           navigate("/");
         }, 600);
@@ -53,7 +43,6 @@ export default function Upload() {
     }
   };
 
-  // 🔹 UI
   return (
     <div className="upload-page">
       <form className="upload-card" onSubmit={handleSubmit}>
