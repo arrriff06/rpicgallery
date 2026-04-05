@@ -1,23 +1,22 @@
 import { useEffect, useState } from "react";
+import { fetchPhotos as apiFetchPhotos, deletePhoto as apiDeletePhoto, updatePhotoTitle } from "../services/api";
 
-export default function Gallery({ searchTerm = "", setAllPhotos }) {  
+export default function Gallery({ searchTerm = "", setAllPhotos }) {
   const [photos, setPhotos] = useState([]);
   const [favs, setFavs] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [newTitle, setNewTitle] = useState("");
-  const [highlightedIds, setHighlightedIds] = useState([]); // ✅ track highlighted cards
+  const [highlightedIds, setHighlightedIds] = useState([]);
 
-  const fetchPhotos = () => {
-    fetch("http://127.0.0.1/GALLERY-BACKEND/getPhotos.php")
-      .then((res) => res.json())
-      .then((data) => {
-        setPhotos(data);
-        setAllPhotos(data); // 🔥 send to parent for search suggestions
-      });
+  const loadPhotos = () => {
+    apiFetchPhotos().then((data) => {
+      setPhotos(data);
+      setAllPhotos(data);
+    });
   };
 
   useEffect(() => {
-    fetchPhotos();
+    loadPhotos();
     const storedFavs = JSON.parse(localStorage.getItem("favourites")) || [];
     setFavs(storedFavs.map((f) => f.id));
   }, []);
@@ -33,7 +32,6 @@ export default function Gallery({ searchTerm = "", setAllPhotos }) {
 
     setHighlightedIds(matchedIds);
 
-    // Remove highlight after 700ms
     const timer = setTimeout(() => setHighlightedIds([]), 700);
     return () => clearTimeout(timer);
   }, [searchTerm, photos]);
@@ -48,24 +46,13 @@ export default function Gallery({ searchTerm = "", setAllPhotos }) {
 
   const deletePhoto = (id) => {
     if (!window.confirm("Delete this photo?")) return;
-    const form = new FormData();
-    form.append("id", id);
-    fetch("http://127.0.0.1/GALLERY-BACKEND/deletePhoto.php", {
-      method: "POST",
-      body: form,
-    }).then(() => fetchPhotos());
+    apiDeletePhoto(id).then(() => loadPhotos());
   };
 
   const saveTitle = (id) => {
-    const form = new FormData();
-    form.append("id", id);
-    form.append("title", newTitle);
-    fetch("http://127.0.0.1/GALLERY-BACKEND/updateTitle.php", {
-      method: "POST",
-      body: form,
-    }).then(() => {
+    updatePhotoTitle(id, newTitle).then(() => {
       setEditingId(null);
-      fetchPhotos();
+      loadPhotos();
     });
   };
 
